@@ -43,7 +43,7 @@ jobs:
     name: Build the Debian package
     runs-on: ubuntu-latest
     container:
-      image: debian:trixie@sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2
+      image: docker.io/library/debian:trixie@sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2
     steps:
       - name: Install the packaging tools
         run: |
@@ -69,8 +69,8 @@ jobs:
     strategy:
       matrix:
         image:
-          - debian:trixie@sha256:9c6e381421d0f48d1b8133e573f33c185ee16cbf505eda9c4a8a4791b25ea8a6
-          - devuan/devuan:excalibur@sha256:e0f3f31d6137c9dba7441c44b4a92b4dafe5f8978b9ff389224a8120cab03e55
+          - docker.io/library/debian:trixie@sha256:9c6e381421d0f48d1b8133e573f33c185ee16cbf505eda9c4a8a4791b25ea8a6
+          - docker.io/devuan/devuan:excalibur@sha256:e0f3f31d6137c9dba7441c44b4a92b4dafe5f8978b9ff389224a8120cab03e55
     container:
       image: ${{ matrix.image }}
     steps:
